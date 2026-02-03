@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jibu Swali</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to top, #ff758c, #ff7eb3);
+    position: relative;
+  }
+
+  /* Floating hearts background */
+  .heart-bg {
+    position: absolute;
+    bottom: -30px;
+    font-size: 42px;
+    animation: floatUp 9s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+  }
+
+  /* Emojis rotating around card */
+  .emoji-circle {
+    position: absolute;
+    font-size: 32px;
+    animation: rotateEmoji 6s linear infinite;
+  }
+
+  @keyframes rotateEmoji {
+    0% { transform: rotate(0deg) translateX(180px) rotate(0deg); }
+    100% { transform: rotate(360deg) translateX(180px) rotate(-360deg); }
+  }
+
+  /* Rectangular card */
+  .card {
+    width: 450px;
+    padding: 50px;
+    background: linear-gradient(135deg, #ff4d6d, #ff85a2);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 10;
+  }
+
+  .card p {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 40px;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+  }
+
+  button {
+    padding: 20px 45px;
+    border: none;
+    border-radius: 40px;
+    font-size: 22px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  #yes {
+    background: #ffe6e9;
+    color: #ff4d6d;
+  }
+
+  #no {
+    background: #ffd6dc;
+    color: #ff4d6d;
+  }
+
+  /* Heart explosion */
+  .boom {
+    position: absolute;
+    font-size: 36px;
+    animation: explode 1.6s ease-out forwards;
+  }
+
+  @keyframes explode {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(2.5) translateY(-180px); opacity: 0; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Background music -->
+<audio autoplay loop>
+  <source src="https://dl.globalkiki.com/uploads/Vijana%20Barubaru%20X%20Nandy%20-%20Sasa%20Hivi%20Refix.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- Emojis rotating around the card -->
+<div class="emoji-circle" style="top:50%; left:50%;">💖</div>
+<div class="emoji-circle" style="top:50%; left:50%; animation-delay: 1s;">💘</div>
+<div class="emoji-circle" style="top:50%; left:50%; animation-delay: 2s;">💞</div>
+<div class="emoji-circle" style="top:50%; left:50%; animation-delay: 3s;">💗</div>
+
+<!-- Rectangular Valentine card -->
+<div class="card" id="card">
+  <p>Success 💖💘💞<br>Will you be my Valentine? 💕💓💗</p>
+  <div class="buttons">
+    <button id="yes">YES 💖💘</button>
+    <button id="no">NO 🙄</button>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const card = document.getElementById("card");
+
+  // NO dances around the screen
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.zIndex = 20;
+  });
+
+  // YES click triggers heart explosion
+  yesBtn.addEventListener("click", () => {
+    card.innerHTML = `<p>Success 😌💞<br>Hakuna kuhepa boyz, lazima ungekubali 💕💓💗❤️</p>`;
+
+    for (let i = 0; i < 40; i++) {
+      const heart = document.createElement("div");
+      heart.className = "boom";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = Math.random() * window.innerHeight + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1600);
+    }
+  });
+
+  // Floating background hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart-bg";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 12000);
+  }, 350);
+</script>
+
+</body>
